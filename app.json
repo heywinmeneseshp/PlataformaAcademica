@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "CrakUp",
+    "slug": "crakup",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "backgroundColor": "#2563EB"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.crakup.app"
+    },
+    "android": {
+      "package": "com.crakup.app"
+    },
+    "web": {},
+    "plugins": [
+      "expo-asset"
+    ]
+  }
+}
