@@ -29,7 +29,7 @@ export const Card = ({ children, style, index = 0, accentColor }) => {
     <Animated.View
       style={[
         styles.card,
-        { backgroundColor: colors.white, shadowOpacity: isDarkMode ? 0.25 : 0.08 },
+        { backgroundColor: colors.card || colors.white, shadowOpacity: isDarkMode ? 0.18 : 0.06 },
         { opacity: fadeAnim, transform: [{ translateY: slideAnim }] },
         accentColor && styles.withAccent,
         style,
@@ -47,9 +47,11 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: borderRadius.lg,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowRadius: 6,
-    elevation: 3,
+    shadowOffset: { width: 0, height: 1 },
+    shadowRadius: 4,
+    elevation: 2,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(148, 163, 184, 0.2)',
   },
   withAccent: {
     flexDirection: 'row',
@@ -65,6 +67,7 @@ const styles = StyleSheet.create({
   },
   contentWithAccent: {
     flex: 1,
-    padding: spacing.sm,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
   },
 });

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, FlatList } from 'react-native';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { spacing, typography, borderRadius } from '../theme';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 import { useTheme } from '../theme/ThemeContext';
 import { Feather } from '@expo/vector-icons';
@@ -23,7 +23,7 @@ export const GestionMatriculas = ({ navigation }) => {
       justifyContent: 'space-between',
       alignItems: 'center',
       padding: spacing.lg,
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
     },
@@ -46,7 +46,7 @@ export const GestionMatriculas = ({ navigation }) => {
     searchContainer: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       margin: spacing.lg,
       marginBottom: spacing.md,
       paddingHorizontal: spacing.md,
@@ -61,6 +61,7 @@ export const GestionMatriculas = ({ navigation }) => {
       flex: 1,
       paddingVertical: spacing.md,
       fontSize: typography.sizes.md,
+      color: colors.text.primary,
     },
     searchIcon: {
       fontSize: 18,
@@ -76,7 +77,7 @@ export const GestionMatriculas = ({ navigation }) => {
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.sm,
       borderRadius: borderRadius.sm,
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
     },
     filterActive: {
       backgroundColor: colors.primary[600],
@@ -93,7 +94,7 @@ export const GestionMatriculas = ({ navigation }) => {
       paddingTop: 0,
     },
     card: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.md,
@@ -138,6 +139,7 @@ export const GestionMatriculas = ({ navigation }) => {
       paddingHorizontal: spacing.sm,
       paddingVertical: spacing.xs,
       borderRadius: 4,
+      borderWidth: 1,
     },
     badgeText: {
       fontSize: typography.sizes.xs,
@@ -183,7 +185,7 @@ export const GestionMatriculas = ({ navigation }) => {
       fontWeight: typography.weights.medium,
     },
   }));
-  const { isDarkMode } = useTheme();
+  const { colors } = useTheme();
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('all');
 
@@ -196,10 +198,10 @@ export const GestionMatriculas = ({ navigation }) => {
 
   const getStatusBadge = (status) => {
     switch (status) {
-      case 'active': return { bg: isDarkMode ? '#064E3B' : '#D1FAE5', color: isDarkMode ? '#34D399' : '#16A34A', text: 'Activa' };
-      case 'pending': return { bg: isDarkMode ? '#451A03' : '#FEF3C7', color: isDarkMode ? '#FBBF24' : '#D97706', text: 'Pendiente' };
-      case 'cancelled': return { bg: isDarkMode ? '#450A0A' : '#FEE2E2', color: isDarkMode ? '#F87171' : '#DC2626', text: 'Cancelada' };
-      default: return { bg: '#F3F4F6', color: '#6B7280', text: status };
+      case 'active': return { ...colors.badge.success, label: 'Activa' };
+      case 'pending': return { ...colors.badge.warning, label: 'Pendiente' };
+      case 'cancelled': return { ...colors.badge.error, label: 'Cancelada' };
+      default: return { ...colors.badge.neutral, label: status };
     }
   };
 
@@ -216,6 +218,7 @@ export const GestionMatriculas = ({ navigation }) => {
         <TextInput
           style={styles.searchInput}
           placeholder="Buscar por nombre o documento..."
+          placeholderTextColor={styles.searchIcon.color}
           value={search}
           onChangeText={setSearch}
         />
@@ -254,8 +257,8 @@ export const GestionMatriculas = ({ navigation }) => {
                   <Text style={styles.studentName}>{item.student}</Text>
                   <Text style={styles.studentDoc}>CC {item.document}</Text>
                 </View>
-                <View style={[styles.badge, { backgroundColor: badge.bg }]}>
-                  <Text style={[styles.badgeText, { color: badge.color }]}>{badge.text}</Text>
+                <View style={[styles.badge, { backgroundColor: badge.bg, borderColor: badge.border }]}>
+                  <Text style={[styles.badgeText, { color: badge.text }]}>{badge.label}</Text>
                 </View>
               </View>
               <View style={styles.cardDetails}>
@@ -285,5 +288,3 @@ export const GestionMatriculas = ({ navigation }) => {
     </View>
   );
 };
-
-

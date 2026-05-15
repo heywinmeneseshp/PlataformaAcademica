@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Modal, Picker } from 'react-native';
-import { Header } from '../src/components/Header';
+import { Header } from '../components/Header';
 import { Feather } from '@expo/vector-icons';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { spacing, typography, borderRadius } from '../theme';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
 export const CrearUsuario = ({ navigation }) => {
@@ -26,7 +26,7 @@ export const CrearUsuario = ({ navigation }) => {
       justifyContent: 'space-between',
       alignItems: 'center',
       padding: spacing.lg,
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
     },
@@ -63,7 +63,7 @@ export const CrearUsuario = ({ navigation }) => {
       marginBottom: spacing.xs,
     },
     input: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.sm,
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.md,
@@ -73,7 +73,7 @@ export const CrearUsuario = ({ navigation }) => {
       borderColor: colors.border,
     },
     pickerContainer: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.sm,
       borderWidth: 1,
       borderColor: colors.border,
@@ -116,7 +116,7 @@ export const CrearUsuario = ({ navigation }) => {
       padding: spacing.lg,
     },
     modalContent: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.xl,
       alignItems: 'center',

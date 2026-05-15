@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, FlatList } from 'react-native';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { spacing, typography, borderRadius } from '../theme';
 import { Feather } from '@expo/vector-icons';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
@@ -24,7 +24,7 @@ export const Notificaciones = ({ navigation }) => {
       justifyContent: 'space-between',
       alignItems: 'center',
       padding: spacing.lg,
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
     },
@@ -48,7 +48,7 @@ export const Notificaciones = ({ navigation }) => {
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.xs,
       borderRadius: borderRadius.sm,
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
     },
     filterActive: {
       backgroundColor: colors.primary[600],
@@ -67,7 +67,7 @@ export const Notificaciones = ({ navigation }) => {
     notificationCard: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.md,

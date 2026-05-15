@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Modal } from 'react-native';
-import { Header } from '../src/components/Header';
-import { Card } from '../src/components/Card';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { Header } from '../components/Header';
+import { Card } from '../components/Card';
+import { spacing, typography, borderRadius } from '../theme';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
 export const TomarAsistencia = ({ navigation }) => {
@@ -67,7 +67,7 @@ export const TomarAsistencia = ({ navigation }) => {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       shadowColor: '#000',
@@ -110,12 +110,15 @@ export const TomarAsistencia = ({ navigation }) => {
       borderRadius: 18,
       justifyContent: 'center',
       alignItems: 'center',
+      borderWidth: 1,
     },
     presentButton: {
-      backgroundColor: isDarkMode ? '#064E3B' : '#D1FAE5',
+      backgroundColor: colors.badge.success.bg,
+      borderColor: colors.badge.success.border,
     },
     absentButton: {
-      backgroundColor: isDarkMode ? '#450A0A' : '#FEE2E2',
+      backgroundColor: colors.badge.error.bg,
+      borderColor: colors.badge.error.border,
     },
     activePresent: {
       backgroundColor: colors.success,
@@ -126,6 +129,7 @@ export const TomarAsistencia = ({ navigation }) => {
     buttonIcon: {
       fontSize: 18,
       fontWeight: typography.weights.bold,
+      color: colors.text.secondary,
     },
     saveButton: {
       backgroundColor: colors.primary[600],
@@ -147,7 +151,7 @@ export const TomarAsistencia = ({ navigation }) => {
       padding: spacing.lg,
     },
     modalContent: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.lg,
       width: '100%',

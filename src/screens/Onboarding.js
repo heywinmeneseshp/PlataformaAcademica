@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { spacing, typography } from '../src/theme';
+import { spacing, typography } from '../theme';
 import { useTheme } from '../theme/ThemeContext';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 

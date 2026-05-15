@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { Header } from '../src/components/Header';
-import { Card } from '../src/components/Card';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { Header } from '../components/Header';
+import { Card } from '../components/Card';
+import { spacing, typography, borderRadius } from '../theme';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
 const mockTasks = [
@@ -80,7 +80,7 @@ export const Tareas = ({ navigation }) => {
       gap: spacing.md,
     },
     taskCard: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.md,
@@ -121,22 +121,25 @@ export const Tareas = ({ navigation }) => {
       paddingHorizontal: spacing.sm,
       paddingVertical: spacing.xs,
       borderRadius: borderRadius.sm,
+      borderWidth: 1,
     },
     pendingBadge: {
-      backgroundColor: isDarkMode ? '#450A0A' : '#FEE2E2',
+      backgroundColor: colors.badge.error.bg,
+      borderColor: colors.badge.error.border,
     },
     gradedBadge: {
-      backgroundColor: isDarkMode ? '#064E3B' : '#D1FAE5',
+      backgroundColor: colors.badge.success.bg,
+      borderColor: colors.badge.success.border,
     },
     statusText: {
       fontSize: typography.sizes.xs,
       fontWeight: typography.weights.medium,
     },
     pendingText: {
-      color: isDarkMode ? '#FCA5A5' : colors.error,
+      color: colors.badge.error.text,
     },
     gradedText: {
-      color: isDarkMode ? '#6EE7B7' : colors.success,
+      color: colors.badge.success.text,
     },
     taskCourse: {
       fontSize: typography.sizes.md,
@@ -275,4 +278,3 @@ export const Tareas = ({ navigation }) => {
     </View>
   );
 };
-

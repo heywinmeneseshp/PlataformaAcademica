@@ -1,9 +1,9 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { Header } from '../src/components/Header';
-import { Card } from '../src/components/Card';
-import { spacing, typography } from '../src/theme';
+import { Header } from '../components/Header';
+import { Card } from '../components/Card';
+import { spacing, typography } from '../theme';
 import { useTheme } from '../theme/ThemeContext';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
@@ -104,10 +104,12 @@ export const DashboardEstudiante = ({ navigation }) => {
       fontWeight: typography.weights.semibold,
     },
     statusBadge: {
-      backgroundColor: '#D1FAE5',
+      backgroundColor: colors.badge.success.bg,
       paddingHorizontal: spacing.sm,
       paddingVertical: spacing.xs,
       borderRadius: 8,
+      borderWidth: 1,
+      borderColor: colors.badge.success.border,
     },
     statusText: {
       fontWeight: typography.weights.bold,
@@ -149,7 +151,7 @@ export const DashboardEstudiante = ({ navigation }) => {
 
           <View style={styles.coursesGrid}>
             {mockCourses.map((course) => (
-              <TouchableOpacity key={course.id} style={[styles.courseCard, { backgroundColor: colors.white }]}>
+              <TouchableOpacity key={course.id} style={[styles.courseCard, { backgroundColor: colors.card || colors.white }]}>
                 <Feather name="book-open" size={28} color={colors.primary[600]} style={{ marginBottom: spacing.sm }} />
                 <Text style={[styles.courseName, { color: colors.text.primary }]}>{course.name}</Text>
                 <Text style={[styles.courseCode, { color: colors.text.secondary }]}>{course.code}</Text>
@@ -168,7 +170,7 @@ export const DashboardEstudiante = ({ navigation }) => {
             <View style={styles.attendanceRow}>
               <Text style={[styles.attendanceLabel, { color: colors.text.primary }]}>Estado actual:</Text>
               <View style={styles.statusBadge}>
-                <Text style={[styles.statusText, { color: colors.success }]}>Presente</Text>
+                <Text style={[styles.statusText, { color: colors.badge.success.text }]}>Presente</Text>
               </View>
             </View>
           </Card>
@@ -177,4 +179,3 @@ export const DashboardEstudiante = ({ navigation }) => {
     </View>
   );
 };
-

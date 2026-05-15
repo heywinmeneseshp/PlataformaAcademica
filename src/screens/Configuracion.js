@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Switch, TextInput } from 'react-native';
-import { Header } from '../src/components/Header';
-import { Card } from '../src/components/Card';
-import { spacing, typography } from '../src/theme';
-import { useTheme } from '../src/theme/ThemeContext';
+import { Header } from '../components/Header';
+import { Card } from '../components/Card';
+import { spacing, typography } from '../theme';
+import { useTheme } from '../theme/ThemeContext';
 import { useInstitution } from '../theme/InstitutionContext';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
@@ -11,6 +11,11 @@ export const Configuracion = ({ navigation }) => {
   const theme = useTheme();
   const { config: instConfig, updateConfig } = useInstitution();
   const c = theme.colors;
+  const switchTrackColor = {
+    false: c.switch?.inactiveTrack || c.border,
+    true: c.switch?.activeTrack || c.primary[600],
+  };
+  const switchThumbColor = c.switch?.activeThumb || c.white;
 
   const styles = useThemedStyles(({ colors }) => StyleSheet.create({
     container: {
@@ -221,7 +226,8 @@ export const Configuracion = ({ navigation }) => {
               <Switch
                 value={notificaciones.tareas}
                 onValueChange={(value) => setNotificaciones({...notificaciones, tareas: value})}
-                trackColor={{ true: c.primary[600] }}
+                trackColor={switchTrackColor}
+                thumbColor={switchThumbColor}
               />
             </View>
             <View style={[styles.divider, { backgroundColor: c.border }]} />
@@ -233,7 +239,8 @@ export const Configuracion = ({ navigation }) => {
               <Switch
                 value={notificaciones.calendario}
                 onValueChange={(value) => setNotificaciones({...notificaciones, calendario: value})}
-                trackColor={{ true: c.primary[600] }}
+                trackColor={switchTrackColor}
+                thumbColor={switchThumbColor}
               />
             </View>
             <View style={[styles.divider, { backgroundColor: c.border }]} />
@@ -245,7 +252,8 @@ export const Configuracion = ({ navigation }) => {
               <Switch
                 value={notificaciones.mensajes}
                 onValueChange={(value) => setNotificaciones({...notificaciones, mensajes: value})}
-                trackColor={{ true: c.primary[600] }}
+                trackColor={switchTrackColor}
+                thumbColor={switchThumbColor}
               />
             </View>
             <View style={[styles.divider, { backgroundColor: c.border }]} />
@@ -257,7 +265,8 @@ export const Configuracion = ({ navigation }) => {
               <Switch
                 value={notificaciones.emails}
                 onValueChange={(value) => setNotificaciones({...notificaciones, emails: value})}
-                trackColor={{ true: c.primary[600] }}
+                trackColor={switchTrackColor}
+                thumbColor={switchThumbColor}
               />
             </View>
           </Card>
@@ -274,7 +283,8 @@ export const Configuracion = ({ navigation }) => {
               <Switch
                 value={privacidad.perfilPublico}
                 onValueChange={(value) => setPrivacidad({...privacidad, perfilPublico: value})}
-                trackColor={{ true: c.primary[600] }}
+                trackColor={switchTrackColor}
+                thumbColor={switchThumbColor}
               />
             </View>
             <View style={[styles.divider, { backgroundColor: c.border }]} />
@@ -286,7 +296,8 @@ export const Configuracion = ({ navigation }) => {
               <Switch
                 value={privacidad.mostrarAsistencia}
                 onValueChange={(value) => setPrivacidad({...privacidad, mostrarAsistencia: value})}
-                trackColor={{ true: c.primary[600] }}
+                trackColor={switchTrackColor}
+                thumbColor={switchThumbColor}
               />
             </View>
           </Card>
@@ -401,8 +412,8 @@ export const Configuracion = ({ navigation }) => {
                 <Switch
                   value={theme.isDarkMode}
                   onValueChange={theme.setThemeMode}
-                  trackColor={{ false: c.border, true: c.primary[600] }}
-                  thumbColor="#FFFFFF"
+                  trackColor={switchTrackColor}
+                  thumbColor={switchThumbColor}
                 />
               </View>
             </View>
@@ -434,4 +445,3 @@ export const Configuracion = ({ navigation }) => {
     </View>
   );
 };
-

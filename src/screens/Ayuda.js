@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Linking, TextInput } from 'react-native';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { spacing, typography, borderRadius } from '../theme';
 import { Feather } from '@expo/vector-icons';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
@@ -33,7 +33,7 @@ export const Ayuda = ({ navigation }) => {
       justifyContent: 'space-between',
       alignItems: 'center',
       padding: spacing.lg,
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
     },
@@ -57,7 +57,7 @@ export const Ayuda = ({ navigation }) => {
     searchContainer: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.sm,
       paddingHorizontal: spacing.md,
       marginBottom: spacing.lg,
@@ -71,6 +71,7 @@ export const Ayuda = ({ navigation }) => {
       flex: 1,
       paddingVertical: spacing.md,
       fontSize: typography.sizes.md,
+      color: colors.text.primary,
     },
     searchIcon: {
       marginRight: spacing.sm,
@@ -88,7 +89,7 @@ export const Ayuda = ({ navigation }) => {
     topicCard: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.sm,
@@ -112,7 +113,7 @@ export const Ayuda = ({ navigation }) => {
       color: colors.text.secondary,
     },
     contactCard: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.lg,
       alignItems: 'center',
@@ -159,7 +160,7 @@ export const Ayuda = ({ navigation }) => {
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.sm,
@@ -201,6 +202,7 @@ export const Ayuda = ({ navigation }) => {
           <TextInput
             style={styles.searchInput}
             placeholder="Buscar ayuda..."
+            placeholderTextColor={styles.searchIcon.color}
           />
         </View>
 
@@ -250,4 +252,3 @@ export const Ayuda = ({ navigation }) => {
     </View>
   );
 };
-

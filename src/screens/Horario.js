@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { Header } from '../src/components/Header';
-import { Card } from '../src/components/Card';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { Header } from '../components/Header';
+import { Card } from '../components/Card';
+import { spacing, typography, borderRadius } from '../theme';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 import { useTheme } from '../theme/ThemeContext';
 
@@ -85,7 +85,7 @@ export const Horario = ({ navigation }) => {
     },
     timeRow: {
       flexDirection: 'row',
-      minHeight: 70,
+      minHeight: 54,
     },
     timeLabel: {
       width: 50,
@@ -106,14 +106,32 @@ export const Horario = ({ navigation }) => {
       fontSize: typography.sizes.sm,
       fontWeight: typography.weights.semibold,
       color: colors.text.primary,
+      flex: 1,
     },
     classDetail: {
       fontSize: typography.sizes.xs,
       color: colors.text.secondary,
-      marginTop: 2,
+    },
+    classHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      marginBottom: spacing.xs,
+    },
+    classDetails: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.xs,
+      flexWrap: 'wrap',
+    },
+    classMeta: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.sm,
+      marginRight: spacing.sm,
     },
     summary: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.lg,
@@ -238,15 +256,19 @@ export const Horario = ({ navigation }) => {
                       accentColor={getCourseColor(classItem.code)}
                       style={{ marginBottom: spacing.sm }}
                     >
-                      <Text style={styles.classCode}>{classItem.code}</Text>
-                      <Text style={styles.className}>{classItem.course}</Text>
-                      <View style={styles.classDetails}>
-                        <Feather name="map-pin" size={12} color={themeColors.text.secondary} />
-                        <Text style={styles.classDetail}> {classItem.room}</Text>
+                      <View style={styles.classHeader}>
+                        <Text style={styles.classCode}>{classItem.code}</Text>
+                        <Text style={styles.className} numberOfLines={1}>{classItem.course}</Text>
                       </View>
                       <View style={styles.classDetails}>
-                        <Feather name="user" size={12} color={themeColors.text.secondary} />
-                        <Text style={styles.classDetail}> {classItem.professor}</Text>
+                        <View style={styles.classMeta}>
+                          <Feather name="map-pin" size={12} color={themeColors.text.secondary} />
+                          <Text style={styles.classDetail}>{classItem.room}</Text>
+                        </View>
+                        <View style={styles.classMeta}>
+                          <Feather name="user" size={12} color={themeColors.text.secondary} />
+                          <Text style={styles.classDetail} numberOfLines={1}>{classItem.professor}</Text>
+                        </View>
                       </View>
                     </Card>
                   ))}
@@ -281,4 +303,3 @@ export const Horario = ({ navigation }) => {
     </View>
   );
 };
-

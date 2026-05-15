@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Modal, FlatList } from 'react-native';
-import { Header } from '../src/components/Header';
-import { Card } from '../src/components/Card';
+import { Header } from '../components/Header';
+import { Card } from '../components/Card';
 import { Feather } from '@expo/vector-icons';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { spacing, typography, borderRadius } from '../theme';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
 const mockEnrollment = {
@@ -71,22 +71,25 @@ export const DetalleMatricula = ({ navigation }) => {
       paddingHorizontal: spacing.sm,
       paddingVertical: spacing.xs,
       borderRadius: borderRadius.sm,
+      borderWidth: 1,
     },
     activeBadge: {
-      backgroundColor: isDarkMode ? '#064E3B' : '#D1FAE5',
+      backgroundColor: colors.badge.success.bg,
+      borderColor: colors.badge.success.border,
     },
     inactiveBadge: {
-      backgroundColor: isDarkMode ? '#450A0A' : '#FEE2E2',
+      backgroundColor: colors.badge.error.bg,
+      borderColor: colors.badge.error.border,
     },
     statusText: {
       fontSize: typography.sizes.xs,
       fontWeight: typography.weights.semibold,
     },
     activeText: {
-      color: colors.success,
+      color: colors.badge.success.text,
     },
     inactiveText: {
-      color: colors.error,
+      color: colors.badge.error.text,
     },
     infoGrid: {
       flexDirection: 'row',
@@ -135,7 +138,7 @@ export const DetalleMatricula = ({ navigation }) => {
       color: colors.success,
     },
     courseCard: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.md,
@@ -208,7 +211,7 @@ export const DetalleMatricula = ({ navigation }) => {
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.sm,
@@ -235,21 +238,23 @@ export const DetalleMatricula = ({ navigation }) => {
       color: colors.text.primary,
     },
     paidBadge: {
-      backgroundColor: isDarkMode ? '#064E3B' : '#D1FAE5',
+      backgroundColor: colors.badge.success.bg,
       paddingHorizontal: spacing.sm,
       paddingVertical: 2,
       borderRadius: 4,
+      borderWidth: 1,
+      borderColor: colors.badge.success.border,
     },
     paidText: {
       fontSize: typography.sizes.xs,
-      color: colors.success,
+      color: colors.badge.success.text,
       fontWeight: typography.weights.medium,
     },
     downloadButton: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.md,
@@ -280,7 +285,7 @@ export const DetalleMatricula = ({ navigation }) => {
       padding: spacing.lg,
     },
     modalContent: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.lg,
       width: '100%',

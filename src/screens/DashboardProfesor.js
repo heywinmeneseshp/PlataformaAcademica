@@ -1,9 +1,9 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { Header } from '../src/components/Header';
-import { Card } from '../src/components/Card';
-import { spacing, typography } from '../src/theme';
+import { Header } from '../components/Header';
+import { Card } from '../components/Card';
+import { spacing, typography } from '../theme';
 import { useTheme } from '../theme/ThemeContext';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
@@ -67,7 +67,7 @@ export const DashboardProfesor = ({ navigation }) => {
 
           <View style={styles.coursesGrid}>
             {mockCourses.map((course) => (
-              <TouchableOpacity key={course.id} style={[styles.courseCard, { backgroundColor: colors.white }]}>
+              <TouchableOpacity key={course.id} style={[styles.courseCard, { backgroundColor: colors.card || colors.white }]}>
                 <View style={styles.courseHeader}>
                   <Feather name="book-open" size={28} color={colors.primary[600]} />
                   <View style={[styles.courseBadge, { backgroundColor: colors.primary[600] }]}>
@@ -148,19 +148,19 @@ export const DashboardProfesor = ({ navigation }) => {
           </View>
 
           <View style={styles.actionsGrid}>
-            <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.white }]}>
+            <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.card || colors.white }]}>
               <Feather name="check-square" size={24} color={colors.primary[600]} style={{ marginBottom: spacing.xs }} />
               <Text style={[styles.actionText, { color: colors.text.primary }]}>Tomar{'\n'}Asistencia</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.white }]}>
+            <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.card || colors.white }]}>
               <Feather name="edit-3" size={24} color={colors.primary[600]} style={{ marginBottom: spacing.xs }} />
               <Text style={[styles.actionText, { color: colors.text.primary }]}>Crear{'\n'}Tarea</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.white }]}>
+            <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.card || colors.white }]}>
               <Feather name="bar-chart-2" size={24} color={colors.primary[600]} style={{ marginBottom: spacing.xs }} />
               <Text style={[styles.actionText, { color: colors.text.primary }]}>Ver{'\n'}Reportes</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.white }]}>
+            <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.card || colors.white }]}>
               <Feather name="message-square" size={24} color={colors.primary[600]} style={{ marginBottom: spacing.xs }} />
               <Text style={[styles.actionText, { color: colors.text.primary }]}>Enviar{'\n'}Mensaje</Text>
             </TouchableOpacity>

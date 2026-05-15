@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { spacing, typography } from '../src/theme';
+import { spacing, typography } from '../theme';
 import { useTheme } from '../theme/ThemeContext';
 
 export const AppDrawer = ({ navigation, activeRoute, onNavigate }) => {

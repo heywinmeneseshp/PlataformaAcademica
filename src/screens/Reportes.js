@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, FlatList } from 'react-native';
-import { Header } from '../src/components/Header';
-import { Card } from '../src/components/Card';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { Header } from '../components/Header';
+import { Card } from '../components/Card';
+import { spacing, typography, borderRadius } from '../theme';
 import { Feather } from '@expo/vector-icons';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 import { useTheme } from '../theme/ThemeContext';
@@ -79,7 +79,7 @@ export const Reportes = ({ navigation }) => {
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.sm,
       borderRadius: borderRadius.sm,
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
     },
     filterActive: {
       backgroundColor: colors.primary[600],
@@ -97,7 +97,7 @@ export const Reportes = ({ navigation }) => {
     reporteCard: {
       flexDirection: 'row',
       justifyContent: 'space-between',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       shadowColor: '#000',
@@ -127,6 +127,7 @@ export const Reportes = ({ navigation }) => {
       paddingHorizontal: spacing.sm,
       paddingVertical: 2,
       borderRadius: 4,
+      borderWidth: 1,
     },
     badgeText: {
       fontSize: typography.sizes.xs,
@@ -182,7 +183,7 @@ export const Reportes = ({ navigation }) => {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       gap: spacing.sm,
@@ -199,7 +200,7 @@ export const Reportes = ({ navigation }) => {
     },
   }));
 
-  const { isDarkMode } = useTheme();
+  const { isDarkMode, colors } = useTheme();
   const [selectedType, setSelectedType] = useState('todos');
 
   const filteredReportes = selectedType === 'todos' 
@@ -207,17 +208,18 @@ export const Reportes = ({ navigation }) => {
     : mockReportes.filter(r => r.type === selectedType);
 
   const getTypeBadge = (type) => {
+    const bg = isDarkMode ? colors.surface : colors.muted;
     switch (type) {
       case 'academico':
-        return { bg: isDarkMode ? '#1E3A5F' : '#DBEAFE', color: isDarkMode ? '#60A5FA' : '#2563EB', text: 'Académico' };
+        return { bg, border: isDarkMode ? '#31537A' : '#BFDBFE', color: isDarkMode ? '#BFD7FF' : '#1E40AF', text: 'Académico' };
       case 'asistencia':
-        return { bg: isDarkMode ? '#064E3B' : '#D1FAE5', color: isDarkMode ? '#34D399' : '#16A34A', text: 'Asistencia' };
+        return { bg, border: isDarkMode ? '#3D6654' : '#BBF7D0', color: isDarkMode ? '#B7E4CB' : '#166534', text: 'Asistencia' };
       case 'financiero':
-        return { bg: isDarkMode ? '#451A03' : '#FEF3C7', color: isDarkMode ? '#FBBF24' : '#D97706', text: 'Financiero' };
+        return { bg, border: isDarkMode ? '#7A5A2C' : '#FDE68A', color: isDarkMode ? '#F3D69B' : '#92400E', text: 'Financiero' };
       case 'sistema':
-        return { bg: '#EDE9FE', color: '#7C3AED', text: 'Sistema' };
+        return { bg, border: isDarkMode ? '#5B6170' : '#D8E0EA', color: isDarkMode ? '#D6DCE8' : '#475569', text: 'Sistema' };
       default:
-        return { bg: '#F3F4F6', color: '#6B7280', text: type };
+        return { bg, border: colors.border, color: colors.text.secondary, text: type };
     }
   };
 
@@ -274,7 +276,7 @@ export const Reportes = ({ navigation }) => {
                     <Text style={styles.reporteDate}>{reporte.date}</Text>
                   </View>
                   <View style={styles.reporteRight}>
-                    <View style={[styles.badge, { backgroundColor: badge.bg }]}>
+                    <View style={[styles.badge, { backgroundColor: badge.bg, borderColor: badge.border }]}>
                       <Text style={[styles.badgeText, { color: badge.color }]}>{badge.text}</Text>
                     </View>
                     <TouchableOpacity style={styles.downloadButton}>
@@ -321,5 +323,4 @@ export const Reportes = ({ navigation }) => {
     </View>
   );
 };
-
 

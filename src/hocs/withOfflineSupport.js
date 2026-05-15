@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
-import { OfflineStatusBar } from '../src/components/OfflineStatusBar';
+import { OfflineStatusBar } from '../components/OfflineStatusBar';
 import { useTheme } from '../theme/ThemeContext';
 
 export const withOfflineSupport = (WrappedComponent, options = {}) => {

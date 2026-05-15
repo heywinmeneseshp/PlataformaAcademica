@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Modal } from 'react-native';
-import { Header } from '../src/components/Header';
+import { Header } from '../components/Header';
 import { Feather } from '@expo/vector-icons';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { spacing, typography, borderRadius } from '../theme';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
 const mockCourses = [
@@ -45,7 +45,7 @@ export const CrearTarea = ({ navigation }) => {
       marginBottom: spacing.xs,
     },
     input: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.sm,
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.md,
@@ -62,7 +62,7 @@ export const CrearTarea = ({ navigation }) => {
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.sm,
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.md,
@@ -83,7 +83,7 @@ export const CrearTarea = ({ navigation }) => {
     fileButton: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.sm,
       padding: spacing.md,
       borderWidth: 1,
@@ -137,7 +137,7 @@ export const CrearTarea = ({ navigation }) => {
       justifyContent: 'flex-end',
     },
     modalContent: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderTopLeftRadius: borderRadius.lg,
       borderTopRightRadius: borderRadius.lg,
       padding: spacing.lg,
@@ -176,7 +176,7 @@ export const CrearTarea = ({ navigation }) => {
       fontWeight: typography.weights.medium,
     },
     successModal: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.xl,
       alignItems: 'center',

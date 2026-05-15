@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Modal } from 'react-native';
-import { spacing, typography } from '../src/theme';
+import { spacing, typography } from '../theme';
 import { useTheme } from '../theme/ThemeContext';
 import NetInfo from '@react-native-community/netinfo';
-import offlineService from '../src/services/offlineService';
+import offlineService from '../services/offlineService';
 
 export const OfflineStatusBar = () => {
   const { colors } = useTheme();
@@ -55,7 +55,7 @@ export const OfflineStatusBar = () => {
 
       <Modal visible={showDetails} transparent animationType="slide">
         <View style={styles.modalOverlay}>
-          <View style={[styles.modalContent, { backgroundColor: colors.white }]}>
+          <View style={[styles.modalContent, { backgroundColor: colors.card || colors.white }]}>
             <Text style={[styles.modalTitle, { color: colors.text.primary }]}>Estado de Conexión</Text>
 
             <View style={styles.statusRow}>

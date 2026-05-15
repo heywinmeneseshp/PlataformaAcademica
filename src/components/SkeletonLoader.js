@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { View, StyleSheet, Animated } from 'react-native';
-import { spacing } from '../src/theme';
+import { spacing } from '../theme';
 import { useTheme } from '../theme/ThemeContext';
 
 export const SkeletonLoader = ({ style, width, height, borderRadius: customRadius }) => {
@@ -50,7 +50,7 @@ export const SkeletonLoader = ({ style, width, height, borderRadius: customRadiu
 export const SkeletonCard = () => {
   const { colors } = useTheme();
   return (
-    <View style={[styles.card, { backgroundColor: colors.white }]}>
+    <View style={[styles.card, { backgroundColor: colors.card || colors.white }]}>
       <View style={styles.headerRow}>
         <SkeletonLoader width={40} height={40} customRadius={20} />
         <View style={styles.headerText}>

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, FlatList } from 'react-native';
-import { Header } from '../src/components/Header';
-import { Card } from '../src/components/Card';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { Header } from '../components/Header';
+import { Card } from '../components/Card';
+import { spacing, typography, borderRadius } from '../theme';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 import { Feather } from '@expo/vector-icons';
 
@@ -56,7 +56,7 @@ export const GestionPagos = ({ navigation }) => {
       color: '#A7F3D0',
     },
     pendingValue: {
-      color: '#FECaca',
+      color: '#FECACA',
     },
     sectionHeader: {
       flexDirection: 'row',
@@ -81,7 +81,7 @@ export const GestionPagos = ({ navigation }) => {
     paymentCard: {
       flexDirection: 'row',
       justifyContent: 'space-between',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       shadowColor: '#000',
@@ -116,22 +116,25 @@ export const GestionPagos = ({ navigation }) => {
       paddingHorizontal: spacing.sm,
       paddingVertical: 2,
       borderRadius: 4,
+      borderWidth: 1,
     },
     paidBadge: {
-      backgroundColor: isDarkMode ? '#064E3B' : '#D1FAE5',
+      backgroundColor: colors.badge.success.bg,
+      borderColor: colors.badge.success.border,
     },
     pendingBadge: {
-      backgroundColor: isDarkMode ? '#450A0A' : '#FEE2E2',
+      backgroundColor: colors.badge.error.bg,
+      borderColor: colors.badge.error.border,
     },
     statusText: {
       fontSize: typography.sizes.xs,
       fontWeight: typography.weights.medium,
     },
     paidText: {
-      color: colors.success,
+      color: colors.badge.success.text,
     },
     pendingText: {
-      color: colors.error,
+      color: colors.badge.error.text,
     },
     payButton: {
       backgroundColor: colors.primary[600],
@@ -149,7 +152,7 @@ export const GestionPagos = ({ navigation }) => {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       gap: spacing.sm,
@@ -246,5 +249,3 @@ export const GestionPagos = ({ navigation }) => {
     </View>
   );
 };
-
-

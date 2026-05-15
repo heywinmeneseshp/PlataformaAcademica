@@ -1,9 +1,9 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { Header } from '../src/components/Header';
-import { Card } from '../src/components/Card';
-import { spacing, typography } from '../src/theme';
+import { Header } from '../components/Header';
+import { Card } from '../components/Card';
+import { spacing, typography } from '../theme';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
 const userInfo = {
@@ -44,7 +44,7 @@ export const Perfil = ({ navigation }) => {
     },
     statusText: { color: '#FFFFFF', fontSize: typography.sizes.xs, fontWeight: typography.weights.bold },
     statsGrid: {
-      flexDirection: 'row', backgroundColor: colors.white,
+      flexDirection: 'row', backgroundColor: colors.card || colors.white,
       borderRadius: 12, padding: spacing.md, marginBottom: spacing.lg,
       elevation: 2, shadowColor: '#000', shadowOffset: { width: 0, height: 1 },
       shadowOpacity: 0.05, shadowRadius: 3,

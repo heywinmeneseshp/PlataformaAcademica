@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, StyleSheet, Animated } from 'react-native';
-import { spacing, typography } from '../src/theme';
+import { spacing, typography } from '../theme';
 import { useTheme } from '../theme/ThemeContext';
 
 export const Toast = ({ visible, message, type = 'info', duration = 3000, onHide }) => {

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, FlatList } from 'react-native';
-import { Header } from '../src/components/Header';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { Header } from '../components/Header';
+import { spacing, typography, borderRadius } from '../theme';
 import { Feather } from '@expo/vector-icons';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
@@ -26,7 +26,7 @@ export const ListaCursosProfesor = ({ navigation }) => {
       flex: 1,
       paddingVertical: spacing.sm,
       borderRadius: borderRadius.sm,
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       alignItems: 'center',
     },
     filterActive: {
@@ -45,7 +45,7 @@ export const ListaCursosProfesor = ({ navigation }) => {
       paddingTop: 0,
     },
     courseCard: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.md,

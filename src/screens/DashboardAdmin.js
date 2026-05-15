@@ -1,9 +1,9 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { Header } from '../src/components/Header';
-import { Card } from '../src/components/Card';
-import { spacing, typography } from '../src/theme';
+import { Header } from '../components/Header';
+import { Card } from '../components/Card';
+import { spacing, typography } from '../theme';
 import { useTheme } from '../theme/ThemeContext';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
@@ -57,7 +57,7 @@ export const DashboardAdmin = ({ navigation }) => {
       position: 'absolute',
       top: spacing.md,
       right: spacing.md,
-      backgroundColor: '#D1FAE5',
+      backgroundColor: colors.status?.successBg || '#D1FAE5',
       paddingHorizontal: spacing.xs,
       paddingVertical: 2,
       borderRadius: 4,
@@ -92,11 +92,11 @@ export const DashboardAdmin = ({ navigation }) => {
       width: 8,
       height: 8,
       borderRadius: 4,
-      backgroundColor: '#FBBF24',
+      backgroundColor: colors.warning,
       marginRight: spacing.md,
     },
     warningIndicator: {
-      backgroundColor: '#FBBF24',
+      backgroundColor: colors.warning,
     },
     alertInfo: {
       flex: 1,
@@ -153,13 +153,13 @@ export const DashboardAdmin = ({ navigation }) => {
       width: 8,
       height: 8,
       borderRadius: 4,
-      backgroundColor: '#22C55E',
+      backgroundColor: colors.success,
     },
     warningDot: {
-      backgroundColor: '#F59E0B',
+      backgroundColor: colors.warning,
     },
     successDot: {
-      backgroundColor: '#22C55E',
+      backgroundColor: colors.success,
     },
     statusLabel: {
       fontSize: typography.sizes.md,
@@ -176,7 +176,7 @@ export const DashboardAdmin = ({ navigation }) => {
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.statsGrid}>
           {mockStats.map((stat, index) => (
-            <View key={index} style={[styles.statCard, { backgroundColor: colors.white }]}>
+            <View key={index} style={[styles.statCard, { backgroundColor: colors.card || colors.white }]}>
               <Feather name={stat.icon} size={24} color={colors.primary[600]} style={{ marginBottom: spacing.xs }} />
               <Text style={[styles.statValue, { color: colors.text.primary }]}>{stat.value}</Text>
               <Text style={[styles.statLabel, { color: colors.text.secondary }]}>{stat.label}</Text>
@@ -190,8 +190,8 @@ export const DashboardAdmin = ({ navigation }) => {
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>Alertas Recientes</Text>
-            <TouchableOpacity>
-              <Text style={[styles.viewAll, { color: colors.primary[600] }]}>Ver todas</Text>
+            <TouchableOpacity accessibilityRole="button">
+              <Text style={[styles.viewAll, { color: colors.link || colors.primary[600] }]}>Ver todas</Text>
             </TouchableOpacity>
           </View>
 
@@ -220,27 +220,27 @@ export const DashboardAdmin = ({ navigation }) => {
           </View>
 
           <View style={styles.actionsGrid}>
-            <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.white }]}>
+            <TouchableOpacity accessibilityRole="button" style={[styles.actionButton, { backgroundColor: colors.card || colors.white }]}>
               <Feather name="users" size={24} color={colors.primary[600]} style={{ marginBottom: spacing.xs }} />
               <Text style={[styles.actionText, { color: colors.text.primary }]}>Gestión{'\n'}Usuarios</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.white }]}>
+            <TouchableOpacity accessibilityRole="button" style={[styles.actionButton, { backgroundColor: colors.card || colors.white }]}>
               <Feather name="book-open" size={24} color={colors.primary[600]} style={{ marginBottom: spacing.xs }} />
               <Text style={[styles.actionText, { color: colors.text.primary }]}>Gestión{'\n'}Cursos</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.white }]}>
+            <TouchableOpacity accessibilityRole="button" style={[styles.actionButton, { backgroundColor: colors.card || colors.white }]}>
               <Feather name="dollar-sign" size={24} color={colors.primary[600]} style={{ marginBottom: spacing.xs }} />
               <Text style={[styles.actionText, { color: colors.text.primary }]}>Pagos y{'\n'}Matrículas</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.white }]}>
+            <TouchableOpacity accessibilityRole="button" style={[styles.actionButton, { backgroundColor: colors.card || colors.white }]}>
               <Feather name="grid" size={24} color={colors.primary[600]} style={{ marginBottom: spacing.xs }} />
               <Text style={[styles.actionText, { color: colors.text.primary }]}>Salones y{'\n'}Grupos</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.white }]}>
+            <TouchableOpacity accessibilityRole="button" style={[styles.actionButton, { backgroundColor: colors.card || colors.white }]}>
               <Feather name="settings" size={24} color={colors.primary[600]} style={{ marginBottom: spacing.xs }} />
               <Text style={[styles.actionText, { color: colors.text.primary }]}>Config{'\n'}General</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.white }]}>
+            <TouchableOpacity accessibilityRole="button" style={[styles.actionButton, { backgroundColor: colors.card || colors.white }]}>
               <Feather name="bar-chart-2" size={24} color={colors.primary[600]} style={{ marginBottom: spacing.xs }} />
               <Text style={[styles.actionText, { color: colors.text.primary }]}>Reportes{'\n'}Institución</Text>
             </TouchableOpacity>
@@ -265,7 +265,7 @@ export const DashboardAdmin = ({ navigation }) => {
                 <View style={[styles.statusDot, styles.warningDot]} />
                 <Text style={[styles.statusLabel, { color: colors.text.secondary }]}>Base de Datos</Text>
               </View>
-              <Text style={[styles.statusValue, { color: '#D97706' }]}>● Media</Text>
+              <Text style={[styles.statusValue, { color: colors.warning }]}>● Media</Text>
             </View>
             <View style={[styles.systemStatus, { borderTopWidth: 1, borderTopColor: colors.background }]}>
               <View style={styles.statusItem}>
@@ -280,4 +280,3 @@ export const DashboardAdmin = ({ navigation }) => {
     </View>
   );
 };
-

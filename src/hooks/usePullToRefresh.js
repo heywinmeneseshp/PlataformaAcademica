@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import { View, Text, StyleSheet, FlatList, RefreshControl, TouchableOpacity } from 'react-native';
-import { colors, spacing, typography, borderRadius } from '../src/theme';
-import { useTheme } from '../src/theme/ThemeContext';
+import { colors, spacing, typography, borderRadius } from '../theme';
+import { useTheme } from '../theme/ThemeContext';
 
 export const usePullToRefresh = (onRefresh) => {
   const [refreshing, setRefreshing] = useState(false);

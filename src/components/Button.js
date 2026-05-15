@@ -13,13 +13,13 @@ export const Button = ({
   icon,
   style,
 }) => {
-  const { colors } = useTheme();
+  const { colors, isDarkMode } = useTheme();
 
   const getBackgroundColor = () => {
-    if (disabled) return colors.text.secondary;
+    if (disabled) return isDarkMode ? colors.border : '#D1D5DB';
     switch (variant) {
       case 'primary': return colors.button;
-      case 'secondary': return colors.white;
+      case 'secondary': return colors.card || colors.surface;
       case 'success': return colors.success;
       case 'danger': return colors.error;
       case 'outline': return 'transparent';
@@ -28,17 +28,18 @@ export const Button = ({
   };
 
   const getTextColor = () => {
-    if (disabled) return colors.white;
+    if (disabled) return isDarkMode ? colors.white : colors.text.primary;
     switch (variant) {
       case 'secondary':
       case 'outline':
-        return colors.button;
+        return colors.link || colors.button;
       default: return colors.white;
     }
   };
 
   const getBorderColor = () => {
-    if (variant === 'outline') return colors.button;
+    if (variant === 'secondary') return colors.border;
+    if (variant === 'outline') return colors.link || colors.button;
     return 'transparent';
   };
 
@@ -52,11 +53,14 @@ export const Button = ({
 
   return (
     <TouchableOpacity
+      accessibilityRole="button"
+      accessibilityState={{ disabled: disabled || loading, busy: loading }}
       style={[
         styles.button,
         getPadding(),
         { backgroundColor: getBackgroundColor() },
         { borderColor: getBorderColor() },
+        variant === 'secondary' && styles.secondary,
         variant === 'outline' && styles.outline,
         disabled && styles.disabled,
         style,
@@ -85,8 +89,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: borderRadius.sm,
     gap: spacing.sm,
+    minHeight: 44,
   },
   outline: {
+    borderWidth: 1,
+  },
+  secondary: {
     borderWidth: 1,
   },
   disabled: {

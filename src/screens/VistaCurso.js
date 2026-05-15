@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput } from 'react-native';
-import { Header } from '../src/components/Header';
-import { Card } from '../src/components/Card';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { Header } from '../components/Header';
+import { Card } from '../components/Card';
+import { spacing, typography, borderRadius } from '../theme';
 import { Feather } from '@expo/vector-icons';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
@@ -42,7 +42,7 @@ export const VistaCurso = ({ navigation }) => {
     courseHeader: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.lg,
       marginBottom: spacing.lg,
@@ -71,7 +71,7 @@ export const VistaCurso = ({ navigation }) => {
     },
     tabsContainer: {
       flexDirection: 'row',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.sm,
       padding: spacing.xs,
       marginBottom: spacing.md,
@@ -111,7 +111,7 @@ export const VistaCurso = ({ navigation }) => {
       color: colors.text.primary,
     },
     taskCard: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.md,
@@ -134,21 +134,24 @@ export const VistaCurso = ({ navigation }) => {
       flex: 1,
     },
     statusBadge: {
-      backgroundColor: isDarkMode ? '#450A0A' : '#FEE2E2',
+      backgroundColor: colors.badge.error.bg,
       paddingHorizontal: spacing.sm,
       paddingVertical: spacing.xs,
       borderRadius: borderRadius.sm,
+      borderWidth: 1,
+      borderColor: colors.badge.error.border,
     },
     gradedBadge: {
-      backgroundColor: isDarkMode ? '#064E3B' : '#D1FAE5',
+      backgroundColor: colors.badge.success.bg,
+      borderColor: colors.badge.success.border,
     },
     statusText: {
       fontSize: typography.sizes.xs,
-      color: colors.error,
+      color: colors.badge.error.text,
       fontWeight: typography.weights.medium,
     },
     gradedText: {
-      color: colors.success,
+      color: colors.badge.success.text,
     },
     taskDue: {
       fontSize: typography.sizes.sm,
@@ -157,7 +160,7 @@ export const VistaCurso = ({ navigation }) => {
     materialCard: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.md,
@@ -296,5 +299,4 @@ export const VistaCurso = ({ navigation }) => {
     </View>
   );
 };
-
 

@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, FlatList } from 'react-native';
-import { Header } from '../src/components/Header';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { Header } from '../components/Header';
+import { spacing, typography, borderRadius } from '../theme';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 import { useTheme } from '../theme/ThemeContext';
-import { useOffline } from '../src/hooks/useOffline';
+import { useOffline } from '../hooks/useOffline';
 
 const mockUsers = [
   { id: 1, name: 'Juan Pérez', email: 'juan@universidad.edu', role: 'estudiante', status: 'active' },
@@ -69,7 +69,7 @@ export const GestionUsuariosOffline = ({ navigation }) => {
     card: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       padding: spacing.md,
       borderRadius: borderRadius.lg,
       marginBottom: spacing.md,

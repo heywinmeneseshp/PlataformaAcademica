@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, FlatList } from 'react-native';
-import { Header } from '../src/components/Header';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { Header } from '../components/Header';
+import { spacing, typography, borderRadius } from '../theme';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 import { useTheme } from '../theme/ThemeContext';
 import { Feather } from '@expo/vector-icons';
@@ -25,11 +25,11 @@ export const GestionUsuarios = ({ navigation }) => {
     searchContainer: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       margin: spacing.lg,
       marginBottom: spacing.md,
       paddingHorizontal: spacing.md,
-      borderRadius: borderRadius.sm,
+      borderRadius: borderRadius.md,
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 1 },
       shadowOpacity: 0.05,
@@ -40,6 +40,7 @@ export const GestionUsuarios = ({ navigation }) => {
       flex: 1,
       paddingVertical: spacing.md,
       fontSize: typography.sizes.md,
+      color: colors.text.primary,
     },
     searchIcon: {
       fontSize: 18,
@@ -55,7 +56,7 @@ export const GestionUsuarios = ({ navigation }) => {
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.sm,
       borderRadius: borderRadius.sm,
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
     },
     activeTab: {
       backgroundColor: colors.primary[600],
@@ -108,7 +109,7 @@ export const GestionUsuarios = ({ navigation }) => {
     userCard: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.md,
@@ -153,6 +154,7 @@ export const GestionUsuarios = ({ navigation }) => {
       paddingHorizontal: spacing.sm,
       paddingVertical: 2,
       borderRadius: 4,
+      borderWidth: 1,
     },
     badgeText: {
       fontSize: typography.sizes.xs,
@@ -164,7 +166,7 @@ export const GestionUsuarios = ({ navigation }) => {
     },
   }));
 
-  const { isDarkMode } = useTheme();
+  const { colors } = useTheme();
   const [search, setSearch] = useState('');
   const [selectedRole, setSelectedRole] = useState('todos');
 
@@ -178,20 +180,20 @@ export const GestionUsuarios = ({ navigation }) => {
   const getRoleBadge = (role) => {
     switch (role) {
       case 'estudiante':
-        return { bg: isDarkMode ? '#1E3A5F' : '#DBEAFE', color: isDarkMode ? '#60A5FA' : '#2563EB', text: 'Estudiante' };
+        return { ...colors.badge.info, label: 'Estudiante' };
       case 'profesor':
-        return { bg: isDarkMode ? '#064E3B' : '#D1FAE5', color: isDarkMode ? '#34D399' : '#16A34A', text: 'Profesor' };
+        return { ...colors.badge.neutral, label: 'Profesor' };
       case 'admin':
-        return { bg: isDarkMode ? '#451A03' : '#FEF3C7', color: isDarkMode ? '#FBBF24' : '#D97706', text: 'Admin' };
+        return { ...colors.badge.warning, label: 'Admin' };
       default:
-        return { bg: '#F3F4F6', color: '#6B7280', text: role };
+        return { ...colors.badge.neutral, label: role };
     }
   };
 
   const getStatusBadge = (status) => {
     return status === 'active' 
-      ? { bg: isDarkMode ? '#064E3B' : '#D1FAE5', color: isDarkMode ? '#34D399' : '#16A34A', text: 'Activo' }
-      : { bg: isDarkMode ? '#450A0A' : '#FEE2E2', color: isDarkMode ? '#F87171' : '#DC2626', text: 'Inactivo' };
+      ? { ...colors.badge.success, label: 'Activo' }
+      : { ...colors.badge.error, label: 'Inactivo' };
   };
 
   return (
@@ -202,6 +204,7 @@ export const GestionUsuarios = ({ navigation }) => {
         <TextInput
           style={styles.searchInput}
           placeholder="Buscar por nombre o correo..."
+          placeholderTextColor={styles.searchIcon.color}
           value={search}
           onChangeText={setSearch}
         />
@@ -212,6 +215,8 @@ export const GestionUsuarios = ({ navigation }) => {
         {mockRoles.map((role) => (
           <TouchableOpacity
             key={role}
+            accessibilityRole="button"
+            accessibilityState={{ selected: selectedRole === role }}
             style={[styles.tab, selectedRole === role && styles.activeTab]}
             onPress={() => setSelectedRole(role)}
           >
@@ -231,7 +236,7 @@ export const GestionUsuarios = ({ navigation }) => {
           <Text style={[styles.statValue, styles.inactiveValue]}>{mockUsers.filter(u => u.status === 'inactive').length}</Text>
           <Text style={styles.statLabel}>Inactivos</Text>
         </View>
-        <TouchableOpacity style={styles.addButton}>
+        <TouchableOpacity accessibilityRole="button" style={styles.addButton} onPress={() => navigation?.navigate?.('CrearUsuario')}>
           <Text style={styles.addButtonText}>+ Nuevo Usuario</Text>
         </TouchableOpacity>
       </View>
@@ -244,7 +249,7 @@ export const GestionUsuarios = ({ navigation }) => {
           const roleBadge = getRoleBadge(item.role);
           const statusBadge = getStatusBadge(item.status);
           return (
-            <TouchableOpacity style={styles.userCard}>
+            <TouchableOpacity accessibilityRole="button" style={styles.userCard}>
               <View style={styles.userAvatar}>
                 <Text style={styles.avatarText}>
                   {item.name.split(' ').map(n => n[0]).join('').substring(0, 2)}
@@ -255,11 +260,11 @@ export const GestionUsuarios = ({ navigation }) => {
                 <Text style={styles.userEmail}>{item.email}</Text>
               </View>
               <View style={styles.badges}>
-                <View style={[styles.badge, { backgroundColor: roleBadge.bg }]}>
-                  <Text style={[styles.badgeText, { color: roleBadge.color }]}>{roleBadge.text}</Text>
+                <View style={[styles.badge, { backgroundColor: roleBadge.bg, borderColor: roleBadge.border }]}>
+                  <Text style={[styles.badgeText, { color: roleBadge.text }]}>{roleBadge.label}</Text>
                 </View>
-                <View style={[styles.badge, { backgroundColor: statusBadge.bg }]}>
-                  <Text style={[styles.badgeText, { color: statusBadge.color }]}>{statusBadge.text}</Text>
+                <View style={[styles.badge, { backgroundColor: statusBadge.bg, borderColor: statusBadge.border }]}>
+                  <Text style={[styles.badgeText, { color: statusBadge.text }]}>{statusBadge.label}</Text>
                 </View>
               </View>
               <Feather name="edit-2" size={18} style={styles.editIcon} />
@@ -270,5 +275,3 @@ export const GestionUsuarios = ({ navigation }) => {
     </View>
   );
 };
-
-

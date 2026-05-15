@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import offlineService from '../src/services/offlineService';
+import offlineService from '../services/offlineService';
 import NetInfo from '@react-native-community/netinfo';
 
 export const useOffline = () => {

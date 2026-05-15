@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Animated, Dimensions } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { spacing, typography } from '../src/theme';
+import { spacing, typography } from '../theme';
 import { useTheme } from '../theme/ThemeContext';
 
 const { width } = Dimensions.get('window');

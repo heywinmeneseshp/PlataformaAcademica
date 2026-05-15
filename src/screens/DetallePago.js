@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { spacing, typography, borderRadius } from '../theme';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
 const paymentDetails = {
@@ -34,7 +34,7 @@ export const DetallePago = ({ navigation }) => {
       justifyContent: 'space-between',
       alignItems: 'center',
       padding: spacing.lg,
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
     },
@@ -57,7 +57,7 @@ export const DetallePago = ({ navigation }) => {
     },
     statusCard: {
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.xl,
       marginBottom: spacing.lg,
@@ -82,7 +82,7 @@ export const DetallePago = ({ navigation }) => {
       color: colors.text.secondary,
     },
     infoCard: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.lg,
@@ -109,7 +109,7 @@ export const DetallePago = ({ navigation }) => {
       color: colors.text.primary,
     },
     breakdownCard: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.lg,
@@ -163,7 +163,7 @@ export const DetallePago = ({ navigation }) => {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       gap: spacing.sm,

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, FlatList } from 'react-native';
-import { Header } from '../src/components/Header';
-import { Card } from '../src/components/Card';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { Header } from '../components/Header';
+import { Card } from '../components/Card';
+import { spacing, typography, borderRadius } from '../theme';
 import { Feather } from '@expo/vector-icons';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 import { useTheme } from '../theme/ThemeContext';
@@ -113,7 +113,7 @@ export const Calificaciones = ({ navigation }) => {
       paddingHorizontal: spacing.sm,
       paddingVertical: spacing.xs,
       borderRadius: borderRadius.sm,
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
     },
     filterActive: {
       backgroundColor: colors.primary[600],
@@ -131,7 +131,7 @@ export const Calificaciones = ({ navigation }) => {
       paddingBottom: spacing.md,
     },
     gradeCard: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.md,
@@ -165,6 +165,7 @@ export const Calificaciones = ({ navigation }) => {
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.xs,
       borderRadius: borderRadius.sm,
+      borderWidth: 1,
     },
     gradeValue: {
       fontSize: typography.sizes.xl,
@@ -227,17 +228,17 @@ export const Calificaciones = ({ navigation }) => {
   }));
   const [selectedCourse, setSelectedCourse] = useState(null);
 
-  const { isDarkMode } = useTheme();
+  const { isDarkMode, colors } = useTheme();
 
   const filteredGrades = selectedCourse 
     ? mockGrades.filter(g => g.code === selectedCourse)
     : mockGrades;
 
   const getGradeColor = (grade) => {
-    if (grade >= 90) return isDarkMode ? { bg: '#064E3B', color: '#34D399' } : { bg: '#D1FAE5', color: '#16A34A' };
-    if (grade >= 80) return isDarkMode ? { bg: '#1E3A5F', color: '#60A5FA' } : { bg: '#DBEAFE', color: '#2563EB' };
-    if (grade >= 70) return isDarkMode ? { bg: '#451A03', color: '#FBBF24' } : { bg: '#FEF3C7', color: '#D97706' };
-    return isDarkMode ? { bg: '#450A0A', color: '#F87171' } : { bg: '#FEE2E2', color: '#DC2626' };
+    if (grade >= 90) return colors.badge.success;
+    if (grade >= 80) return colors.badge.info;
+    if (grade >= 70) return colors.badge.warning;
+    return colors.badge.error;
   };
 
   const overallAverage = Math.round(
@@ -313,6 +314,29 @@ export const Calificaciones = ({ navigation }) => {
         data={filteredGrades}
         keyExtractor={(item) => item.id.toString()}
         contentContainerStyle={styles.listContent}
+        ListFooterComponent={(
+          <Card style={styles.legendCard}>
+            <Text style={styles.legendTitle}>Escala de Calificaciones</Text>
+            <View style={styles.legendGrid}>
+              <View style={styles.legendItem}>
+                <View style={[styles.legendDot, { backgroundColor: colors.badge.success.text }]} />
+                <Text style={styles.legendText}>90-100: Excelente</Text>
+              </View>
+              <View style={styles.legendItem}>
+                <View style={[styles.legendDot, { backgroundColor: colors.badge.info.text }]} />
+                <Text style={styles.legendText}>80-89: Bueno</Text>
+              </View>
+              <View style={styles.legendItem}>
+                <View style={[styles.legendDot, { backgroundColor: colors.badge.warning.text }]} />
+                <Text style={styles.legendText}>70-79: Regular</Text>
+              </View>
+              <View style={styles.legendItem}>
+                <View style={[styles.legendDot, { backgroundColor: colors.badge.error.text }]} />
+                <Text style={styles.legendText}>&lt;70: Reprobado</Text>
+              </View>
+            </View>
+          </Card>
+        )}
         renderItem={({ item }) => {
           const gradeStyle = getGradeColor(item.grade);
           return (
@@ -324,11 +348,11 @@ export const Calificaciones = ({ navigation }) => {
                 </View>
                 <View style={[
                   styles.gradeBadge,
-                  { backgroundColor: gradeStyle.bg }
+                  { backgroundColor: gradeStyle.bg, borderColor: gradeStyle.border }
                 ]}>
                   <Text style={[
                     styles.gradeValue,
-                    { color: gradeStyle.color }
+                    { color: gradeStyle.text }
                   ]}>
                     {item.grade}
                   </Text>
@@ -349,28 +373,6 @@ export const Calificaciones = ({ navigation }) => {
           );
         }}
       />
-
-      <Card style={styles.legendCard}>
-        <Text style={styles.legendTitle}>Escala de Calificaciones</Text>
-        <View style={styles.legendGrid}>
-          <View style={styles.legendItem}>
-            <View style={[styles.legendDot, { backgroundColor: '#16A34A' }]} />
-            <Text style={styles.legendText}>90-100: Excelente</Text>
-          </View>
-          <View style={styles.legendItem}>
-            <View style={[styles.legendDot, { backgroundColor: '#2563EB' }]} />
-            <Text style={styles.legendText}>80-89: Bueno</Text>
-          </View>
-          <View style={styles.legendItem}>
-            <View style={[styles.legendDot, { backgroundColor: '#D97706' }]} />
-            <Text style={styles.legendText}>70-79: Regular</Text>
-          </View>
-          <View style={styles.legendItem}>
-            <View style={[styles.legendDot, { backgroundColor: '#DC2626' }]} />
-            <Text style={styles.legendText}>&lt;70: Reprobado</Text>
-          </View>
-        </View>
-      </Card>
     </View>
   );
 };

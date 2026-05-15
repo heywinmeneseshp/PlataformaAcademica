@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, FlatList, Modal } from 'react-native';
-import { Header } from '../src/components/Header';
-import { Card } from '../src/components/Card';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { Header } from '../components/Header';
+import { Card } from '../components/Card';
+import { spacing, typography, borderRadius } from '../theme';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 import { Feather } from '@expo/vector-icons';
 
@@ -22,7 +22,7 @@ export const GestionCursos = ({ navigation }) => {
     searchContainer: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       margin: spacing.lg,
       marginBottom: spacing.md,
       paddingHorizontal: spacing.md,
@@ -37,6 +37,7 @@ export const GestionCursos = ({ navigation }) => {
       flex: 1,
       paddingVertical: spacing.md,
       fontSize: typography.sizes.md,
+      color: colors.text.primary,
     },
     searchIcon: {
       fontSize: 18,
@@ -84,7 +85,7 @@ export const GestionCursos = ({ navigation }) => {
       paddingTop: 0,
     },
     courseCard: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.md,
@@ -129,22 +130,25 @@ export const GestionCursos = ({ navigation }) => {
       paddingHorizontal: spacing.sm,
       paddingVertical: 2,
       borderRadius: 4,
+      borderWidth: 1,
     },
     activeBadge: {
-      backgroundColor: isDarkMode ? '#064E3B' : '#D1FAE5',
+      backgroundColor: colors.badge.success.bg,
+      borderColor: colors.badge.success.border,
     },
     inactiveBadge: {
-      backgroundColor: isDarkMode ? '#450A0A' : '#FEE2E2',
+      backgroundColor: colors.badge.error.bg,
+      borderColor: colors.badge.error.border,
     },
     statusText: {
       fontSize: typography.sizes.xs,
       fontWeight: typography.weights.medium,
     },
     activeText: {
-      color: colors.success,
+      color: colors.badge.success.text,
     },
     inactiveText: {
-      color: colors.error,
+      color: colors.badge.error.text,
     },
     courseDetails: {
       flexDirection: 'row',
@@ -193,7 +197,7 @@ export const GestionCursos = ({ navigation }) => {
       padding: spacing.lg,
     },
     modalContent: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.lg,
       width: '100%',
@@ -276,6 +280,7 @@ export const GestionCursos = ({ navigation }) => {
         <TextInput
           style={styles.searchInput}
           placeholder="Buscar curso..."
+          placeholderTextColor={styles.searchIcon.color}
           value={search}
           onChangeText={setSearch}
         />
@@ -402,4 +407,3 @@ export const GestionCursos = ({ navigation }) => {
     </View>
   );
 };
-

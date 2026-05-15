@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Modal, TouchableOpacity } from 'react-native';
-import { spacing, typography } from '../src/theme';
+import { spacing, typography } from '../theme';
 import { useTheme } from '../theme/ThemeContext';
 
 export const Alert = ({ visible, title, message, buttons = [], onClose }) => {
@@ -8,7 +8,7 @@ export const Alert = ({ visible, title, message, buttons = [], onClose }) => {
   return (
     <Modal visible={visible} transparent animationType="fade">
       <View style={styles.overlay}>
-        <View style={[styles.container, { backgroundColor: colors.white }]}>
+        <View style={[styles.container, { backgroundColor: colors.card || colors.white }]}>
           {title && <Text style={[styles.title, { color: colors.text.primary }]}>{title}</Text>}
           <Text style={[styles.message, { color: colors.text.secondary }]}>{message}</Text>
 

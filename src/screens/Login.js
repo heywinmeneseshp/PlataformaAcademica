@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Animated, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
-import { spacing, typography } from '../src/theme';
+import { spacing, typography } from '../theme';
 import { useTheme } from '../theme/ThemeContext';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
@@ -17,42 +17,42 @@ export const Login = ({ navigation }) => {
   const styles = useThemedStyles(({ colors }) => StyleSheet.create({
     container: { flex: 1 },
     scrollContent: { flexGrow: 1, justifyContent: 'center', padding: spacing.lg },
-    headerSection: { alignItems: 'center', marginBottom: spacing.xl },
+    headerSection: { alignItems: 'center', marginBottom: spacing.lg },
     logoCircle: {
-      width: 72,
-      height: 72,
-      borderRadius: 36,
+      width: 64,
+      height: 64,
+      borderRadius: 20,
       justifyContent: 'center',
       alignItems: 'center',
       marginBottom: spacing.md,
     },
-    appName: { fontSize: typography.sizes.xxl, fontWeight: typography.weights.bold, marginBottom: spacing.xs },
-    tagline: { fontSize: typography.sizes.md },
+    appName: { fontSize: typography.sizes.xxl, fontWeight: typography.weights.bold, marginBottom: spacing.xs, textAlign: 'center' },
+    tagline: { fontSize: typography.sizes.md, textAlign: 'center' },
     card: {
-      borderRadius: 16,
+      borderRadius: 12,
       padding: spacing.lg,
-      elevation: 4,
+      elevation: 2,
       shadowColor: '#000',
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.08,
-      shadowRadius: 8,
+      shadowOffset: { width: 0, height: 1 },
+      shadowOpacity: 0.06,
+      shadowRadius: 5,
     },
     selector: {
       flexDirection: 'row',
-      borderRadius: 10,
+      borderRadius: 8,
       padding: 3,
       marginBottom: spacing.lg,
     },
     option: {
       flex: 1,
       paddingVertical: spacing.sm,
-      borderRadius: 8,
+      borderRadius: 6,
       alignItems: 'center',
     },
     optionText: { fontSize: typography.sizes.sm, fontWeight: typography.weights.medium },
     inputGroup: { marginBottom: spacing.md },
     input: {
-      borderRadius: 10,
+      borderRadius: 8,
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.md,
       fontSize: typography.sizes.md,
@@ -61,7 +61,7 @@ export const Login = ({ navigation }) => {
     forgotText: { fontSize: typography.sizes.sm },
     loginButton: {
       flexDirection: 'row',
-      borderRadius: 10,
+      borderRadius: 8,
       paddingVertical: spacing.md,
       alignItems: 'center',
       justifyContent: 'center',
@@ -96,11 +96,13 @@ export const Login = ({ navigation }) => {
           <Text style={[styles.tagline, { color: colors.text.secondary }]}>Inicia sesión para continuar</Text>
         </Animated.View>
 
-        <Animated.View style={[styles.card, { backgroundColor: isDarkMode ? '#1F2937' : '#FFFFFF', opacity: fadeAnim, transform: [{ translateY: fadeAnim.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }] }]}>
+        <Animated.View style={[styles.card, { backgroundColor: colors.card || (isDarkMode ? '#1F2937' : '#FFFFFF'), opacity: fadeAnim, transform: [{ translateY: fadeAnim.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }] }]}>
           <View style={[styles.selector, { backgroundColor: isDarkMode ? '#111827' : '#F3F4F6' }]}>
             {['estudiante', 'profesor', 'admin'].map((type) => (
               <TouchableOpacity
                 key={type}
+                accessibilityRole="button"
+                accessibilityState={{ selected: userType === type }}
                 style={[styles.option, userType === type && { backgroundColor: colors.primary[600] }]}
                 onPress={() => setUserType(type)}
               >
@@ -134,19 +136,19 @@ export const Login = ({ navigation }) => {
             />
           </View>
 
-          <TouchableOpacity style={styles.forgot}>
+          <TouchableOpacity accessibilityRole="button" style={styles.forgot}>
             <Text style={[styles.forgotText, { color: colors.primary[600] }]}>¿Olvidaste tu contraseña?</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={[styles.loginButton, { backgroundColor: colors.primary[600] }]} onPress={handleLogin}>
+          <TouchableOpacity accessibilityRole="button" style={[styles.loginButton, { backgroundColor: colors.button || colors.primary[600] }]} onPress={handleLogin}>
             <Feather name="log-in" size={18} color="#FFFFFF" />
             <Text style={styles.loginButtonText}>Iniciar Sesión</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.register}>
+          <TouchableOpacity accessibilityRole="button" style={styles.register}>
             <Text style={[styles.registerText, { color: colors.text.secondary }]}>
               ¿No tienes cuenta?{' '}
-              <Text style={{ color: colors.primary[600], fontWeight: typography.weights.semibold }}>Regístrate</Text>
+              <Text style={{ color: colors.link || colors.primary[600], fontWeight: typography.weights.semibold }}>Regístrate</Text>
             </Text>
           </TouchableOpacity>
         </Animated.View>
@@ -154,4 +156,3 @@ export const Login = ({ navigation }) => {
     </KeyboardAvoidingView>
   );
 };
-

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, ActivityIndicator, Animated, Modal } from 'react-native';
-import { spacing, typography } from '../src/theme';
+import { spacing, typography } from '../theme';
 import { useTheme } from '../theme/ThemeContext';
 
 export const Loading = ({ visible = false, message = 'Cargando...' }) => {
@@ -8,7 +8,7 @@ export const Loading = ({ visible = false, message = 'Cargando...' }) => {
   return (
     <Modal transparent visible={visible} animationType="fade">
       <View style={styles.overlay}>
-        <View style={[styles.container, { backgroundColor: colors.white }]}>
+        <View style={[styles.container, { backgroundColor: colors.card || colors.white }]}>
           <ActivityIndicator size="large" color={colors.primary[600]} />
           <Text style={[styles.message, { color: colors.text.primary }]}>{message}</Text>
         </View>

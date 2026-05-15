@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, FlatList, Modal, KeyboardAvoidingView, Platform } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { Header } from '../src/components/Header';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { Header } from '../components/Header';
+import { spacing, typography, borderRadius } from '../theme';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
 const mockConversations = [
@@ -29,7 +29,7 @@ export const Mensajeria = ({ navigation }) => {
     searchContainer: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: 12,
       margin: spacing.lg,
       marginBottom: spacing.sm,
@@ -53,7 +53,7 @@ export const Mensajeria = ({ navigation }) => {
     conversationItem: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.md,
@@ -166,7 +166,7 @@ export const Mensajeria = ({ navigation }) => {
     },
     otherMessage: {
       alignSelf: 'flex-start',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
     },
     myMessageText: {
       color: '#FFFFFF',
@@ -181,10 +181,13 @@ export const Mensajeria = ({ navigation }) => {
       color: colors.text.secondary,
       marginTop: spacing.xs,
     },
+    myMessageTime: {
+      color: 'rgba(255,255,255,0.78)',
+    },
     inputContainer: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       padding: spacing.md,
       paddingBottom: spacing.md + 20,
       borderTopWidth: 1,
@@ -260,7 +263,7 @@ export const Mensajeria = ({ navigation }) => {
             }>
               {msg.text}
             </Text>
-            <Text style={styles.messageTime}>{msg.time}</Text>
+            <Text style={[styles.messageTime, msg.sender === 'me' && styles.myMessageTime]}>{msg.time}</Text>
           </View>
         ))}
       </ScrollView>
@@ -269,7 +272,7 @@ export const Mensajeria = ({ navigation }) => {
         <TextInput
           style={styles.messageInput}
           placeholder="Escribe un mensaje..."
-          placeholderTextColor="#666666"
+          placeholderTextColor={styles.searchIcon.color}
           value={newMessage}
           onChangeText={setNewMessage}
           multiline={true}
@@ -292,7 +295,7 @@ export const Mensajeria = ({ navigation }) => {
             <TextInput
               style={styles.searchInput}
               placeholder="Buscar conversaciones..."
-              placeholderTextColor="#666666"
+              placeholderTextColor={styles.searchIcon.color}
               value={searchQuery}
               onChangeText={setSearchQuery}
             />
@@ -338,4 +341,3 @@ export const Mensajeria = ({ navigation }) => {
     </View>
   );
 };
-

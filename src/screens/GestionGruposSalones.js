@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, FlatList } from 'react-native';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { spacing, typography, borderRadius } from '../theme';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 import { Feather } from '@expo/vector-icons';
 
@@ -29,7 +29,7 @@ export const GestionGruposSalones = ({ navigation }) => {
       justifyContent: 'space-between',
       alignItems: 'center',
       padding: spacing.lg,
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
     },
@@ -58,7 +58,7 @@ export const GestionGruposSalones = ({ navigation }) => {
       flex: 1,
       paddingVertical: spacing.md,
       borderRadius: borderRadius.sm,
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       alignItems: 'center',
     },
     activeTab: {
@@ -77,7 +77,7 @@ export const GestionGruposSalones = ({ navigation }) => {
       paddingTop: 0,
     },
     card: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.md,
       marginBottom: spacing.md,
@@ -122,19 +122,24 @@ export const GestionGruposSalones = ({ navigation }) => {
       paddingHorizontal: spacing.sm,
       paddingVertical: spacing.xs,
       borderRadius: borderRadius.sm,
+      borderWidth: 1,
     },
     availableBadge: {
-      backgroundColor: isDarkMode ? '#064E3B' : '#D1FAE5',
+      backgroundColor: colors.badge.success.bg,
+      borderColor: colors.badge.success.border,
     },
     occupiedBadge: {
-      backgroundColor: isDarkMode ? '#450A0A' : '#FEE2E2',
+      backgroundColor: colors.badge.error.bg,
+      borderColor: colors.badge.error.border,
     },
     maintenanceBadge: {
-      backgroundColor: isDarkMode ? '#451A03' : '#FEF3C7',
+      backgroundColor: colors.badge.warning.bg,
+      borderColor: colors.badge.warning.border,
     },
     statusText: {
       fontSize: typography.sizes.xs,
       fontWeight: typography.weights.medium,
+      color: colors.text.secondary,
     },
     badge: {
       backgroundColor: colors.primary[600],
@@ -301,5 +306,4 @@ export const GestionGruposSalones = ({ navigation }) => {
     </View>
   );
 };
-
 

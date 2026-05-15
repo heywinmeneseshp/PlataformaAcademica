@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Modal } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { spacing, typography, borderRadius } from '../src/theme';
+import { spacing, typography, borderRadius } from '../theme';
 import { useThemedStyles } from '../hooks/useThemedStyles';
 
 const mockStudents = [
@@ -33,7 +33,7 @@ export const CrearMatricula = ({ navigation }) => {
       justifyContent: 'space-between',
       alignItems: 'center',
       padding: spacing.lg,
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
     },
@@ -67,7 +67,7 @@ export const CrearMatricula = ({ navigation }) => {
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.sm,
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.md,
@@ -86,7 +86,7 @@ export const CrearMatricula = ({ navigation }) => {
       color: colors.text.secondary,
     },
     pickerContainer: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.sm,
       borderWidth: 1,
       borderColor: colors.border,
@@ -108,7 +108,7 @@ export const CrearMatricula = ({ navigation }) => {
     },
     toggleContainer: {
       flexDirection: 'row',
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.sm,
       padding: spacing.xs,
       borderWidth: 1,
@@ -152,7 +152,7 @@ export const CrearMatricula = ({ navigation }) => {
       justifyContent: 'flex-end',
     },
     modalContent: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderTopLeftRadius: borderRadius.lg,
       borderTopRightRadius: borderRadius.lg,
       padding: spacing.lg,
@@ -190,7 +190,7 @@ export const CrearMatricula = ({ navigation }) => {
       fontWeight: typography.weights.medium,
     },
     successModal: {
-      backgroundColor: colors.white,
+      backgroundColor: colors.card || colors.white,
       borderRadius: borderRadius.lg,
       padding: spacing.xl,
       alignItems: 'center',
