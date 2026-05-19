@@ -1,10 +1,11 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Switch } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { Header } from '../components/Header';
 import { Card } from '../components/Card';
 import { spacing, typography } from '../theme';
 import { useThemedStyles } from '../hooks/useThemedStyles';
+import { useTheme } from '../theme/ThemeContext';
 
 const userInfo = {
   name: 'Juan Pérez',
@@ -25,6 +26,14 @@ const stats = {
 };
 
 export const Perfil = ({ navigation }) => {
+  const theme = useTheme();
+  const colors = theme.colors;
+  const switchTrackColor = {
+    false: colors.switch?.inactiveTrack || colors.border,
+    true: colors.switch?.activeTrack || colors.primary[600],
+  };
+  const switchThumbColor = colors.switch?.activeThumb || colors.white;
+
   const styles = useThemedStyles(({ colors }) => StyleSheet.create({
     container: { flex: 1 },
     content: { flex: 1, padding: spacing.lg, paddingBottom: spacing.md },
@@ -64,6 +73,9 @@ export const Perfil = ({ navigation }) => {
     menuLeft: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     menuIcon: { fontSize: 18, color: colors.primary[600] },
     menuText: { fontSize: typography.sizes.md, color: colors.text.primary },
+    menuSubtext: { fontSize: typography.sizes.xs, color: colors.text.secondary, marginTop: 2 },
+    menuRight: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    menuValue: { fontSize: typography.sizes.sm, color: colors.text.secondary },
     menuArrow: { fontSize: 20, color: colors.text.secondary },
     divider: { height: 1, backgroundColor: colors.background, marginVertical: spacing.xs },
     logoutButton: {
@@ -74,6 +86,10 @@ export const Perfil = ({ navigation }) => {
     logoutText: { color: '#FFFFFF', fontSize: typography.sizes.md, fontWeight: typography.weights.semibold },
     version: { textAlign: 'center', fontSize: typography.sizes.sm, color: colors.text.secondary, marginBottom: spacing.xl },
   }));
+
+  React.useEffect(() => {
+    theme.loadUserTheme?.(userInfo.email);
+  }, []);
 
   return (
     <View style={styles.container}>
@@ -158,6 +174,25 @@ export const Perfil = ({ navigation }) => {
             </View>
             <Text style={styles.menuArrow}>›</Text>
           </TouchableOpacity>
+          <View style={styles.divider} />
+          <View style={styles.menuItem}>
+            <View style={styles.menuLeft}>
+              <Feather name={theme.isDarkMode ? 'moon' : 'sun'} size={18} color={styles.menuIcon.color} />
+              <View>
+                <Text style={styles.menuText}>Apariencia</Text>
+                <Text style={styles.menuSubtext}>Preferencia personal de tema</Text>
+              </View>
+            </View>
+            <View style={styles.menuRight}>
+              <Text style={styles.menuValue}>{theme.isDarkMode ? 'Oscuro' : 'Claro'}</Text>
+              <Switch
+                value={theme.isDarkMode}
+                onValueChange={(value) => theme.setThemeMode(value, userInfo.email)}
+                trackColor={switchTrackColor}
+                thumbColor={switchThumbColor}
+              />
+            </View>
+          </View>
           <View style={styles.divider} />
           <TouchableOpacity style={styles.menuItem}>
             <View style={styles.menuLeft}>

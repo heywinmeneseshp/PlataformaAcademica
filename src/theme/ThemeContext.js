@@ -5,6 +5,8 @@ import { useInstitution } from './InstitutionContext';
 
 const THEME_STORAGE_KEY = '@theme_mode';
 
+const getUserThemeStorageKey = (userId) => `${THEME_STORAGE_KEY}:${userId}`;
+
 const scaleColor = (hex, factor) => {
   const num = parseInt(hex.replace('#', ''), 16);
   const r = Math.min(255, Math.round(((num >> 16) & 255) * factor));
@@ -87,12 +89,28 @@ export const ThemeProvider = ({ children }) => {
     loadTheme();
   }, []);
 
-  const setThemeMode = async (enabled) => {
+  const setThemeMode = async (enabled, userId) => {
     setIsDarkMode(enabled);
     try {
-      await AsyncStorage.setItem(THEME_STORAGE_KEY, enabled ? 'dark' : 'light');
+      const value = enabled ? 'dark' : 'light';
+      await AsyncStorage.setItem(THEME_STORAGE_KEY, value);
+      if (userId) {
+        await AsyncStorage.setItem(getUserThemeStorageKey(userId), value);
+      }
     } catch (error) {
       console.warn('Could not save theme preference', error);
+    }
+  };
+
+  const loadUserTheme = async (userId) => {
+    if (!userId) return;
+    try {
+      const savedTheme = await AsyncStorage.getItem(getUserThemeStorageKey(userId));
+      if (savedTheme) {
+        setIsDarkMode(savedTheme === 'dark');
+      }
+    } catch (error) {
+      console.warn('Could not load user theme preference', error);
     }
   };
 
@@ -123,6 +141,7 @@ export const ThemeProvider = ({ children }) => {
       borderRadius,
       isDarkMode,
       setThemeMode,
+      loadUserTheme,
       toggleTheme: () => setThemeMode(!isDarkMode),
       institutionName: instConfig.name,
     };
