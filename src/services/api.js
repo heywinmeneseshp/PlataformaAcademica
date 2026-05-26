@@ -1,125 +1,196 @@
-// Mock API Service to simulate backend calls
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+const DEFAULT_API_URL = 'http://api-plataforma-academica:8000/api';
+const AUTH_TOKEN_KEY = '@auth_token';
 
-// Mock data
-const users = [
-  { id: 1, name: 'Juan Pérez', email: 'juan@universidad.edu', role: 'estudiante', document: '1094579343' },
-  { id: 2, name: 'Dr. Carlos García', email: 'carlos.garcia@universidad.edu', role: 'profesor' },
-  { id: 3, name: 'Ana Martínez', email: 'ana.martinez@universidad.edu', role: 'estudiante' },
-];
+const API_BASE_URL = (
+  process.env.EXPO_PUBLIC_API_URL ||
+  DEFAULT_API_URL
+).replace(/\/$/, '');
 
-const courses = [
-  { id: 1, name: 'Matemáticas I', code: 'MAT-101', credits: 4, professor: 'Dr. García' },
-  { id: 2, name: 'Física I', code: 'FIS-201', credits: 4, professor: 'Dra. López' },
-  { id: 3, name: 'Programación I', code: 'PRO-301', credits: 3, professor: 'Ing. Martínez' },
-];
+const endpoints = {
+  login: '/auth/login',
+  courses: '/courses',
+  courseById: (id) => `/courses/${id}`,
+  tasks: '/tasks',
+  grades: '/grades',
+  users: '/users',
+  enrollments: '/enrollments',
+  payments: '/payments',
+  processPayment: '/payments/process',
+  notifications: '/notifications',
+  markNotificationRead: (id) => `/notifications/${id}/read`,
+};
 
-const tasks = [
-  { id: 1, courseId: 1, title: 'Ejercicios Cap. 1', dueDate: '28 Abr 2026', status: 'pending' },
-  { id: 2, courseId: 2, title: 'Laboratorio 1', dueDate: '30 Abr 2026', status: 'pending' },
-  { id: 3, courseId: 3, title: 'Proyecto Final', dueDate: '15 May 2026', status: 'pending' },
-];
+const buildQueryString = (params = {}) => {
+  const query = Object.entries(params)
+    .filter(([, value]) => value !== undefined && value !== null && value !== '')
+    .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
+    .join('&');
 
-const grades = [
-  { id: 1, courseId: 1, partial: 'Parcial 1', grade: 85, maxGrade: 100 },
-  { id: 2, courseId: 1, partial: 'Tarea 1', grade: 90, maxGrade: 100 },
-  { id: 3, courseId: 2, partial: 'Parcial 1', grade: 78, maxGrade: 100 },
-];
+  return query ? `?${query}` : '';
+};
 
-// API Functions
+const getStoredToken = async () => AsyncStorage.getItem(AUTH_TOKEN_KEY);
+
+const saveAuthToken = async (payload) => {
+  const token =
+    payload?.token ||
+    payload?.accessToken ||
+    payload?.access_token ||
+    payload?.data?.token ||
+    payload?.data?.accessToken ||
+    payload?.data?.access_token;
+
+  if (token) {
+    await AsyncStorage.setItem(AUTH_TOKEN_KEY, token);
+  }
+
+  return token;
+};
+
+const normalizeSuccess = (payload) => {
+  if (payload && typeof payload === 'object' && typeof payload.success === 'boolean') {
+    return payload;
+  }
+
+  if (payload && typeof payload === 'object' && Object.prototype.hasOwnProperty.call(payload, 'data')) {
+    return { success: true, ...payload };
+  }
+
+  return { success: true, data: payload };
+};
+
+const normalizeError = (payload, status) => ({
+  success: false,
+  status,
+  message:
+    payload?.message ||
+    payload?.error ||
+    payload?.detail ||
+    'No fue posible completar la solicitud.',
+  data: payload,
+});
+
+const request = async (path, options = {}) => {
+  const token = await getStoredToken();
+  const headers = {
+    Accept: 'application/json',
+    ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...options.headers,
+  };
+
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    ...options,
+    headers,
+    body: options.body && typeof options.body !== 'string'
+      ? JSON.stringify(options.body)
+      : options.body,
+  });
+
+  if (response.status === 204) {
+    return { success: true, data: null };
+  }
+
+  const text = await response.text();
+  let payload = null;
+
+  if (text) {
+    try {
+      payload = JSON.parse(text);
+    } catch {
+      payload = { message: text };
+    }
+  }
+
+  if (!response.ok) {
+    return normalizeError(payload, response.status);
+  }
+
+  return normalizeSuccess(payload);
+};
+
+export const apiConfig = {
+  baseUrl: API_BASE_URL,
+  endpoints,
+};
+
 export const api = {
-  // Auth
   login: async (email, password, role) => {
-    await delay(1000);
-    const user = users.find(u => u.email === email && u.role === role);
-    if (user) {
-      return { success: true, user, token: 'mock-jwt-token-123' };
+    const response = await request(endpoints.login, {
+      method: 'POST',
+      body: { email, password, role },
+    });
+
+    if (response.success) {
+      await saveAuthToken(response);
     }
-    return { success: false, message: 'Credenciales inválidas' };
+
+    return response;
   },
 
-  // Courses
-  getCourses: async () => {
-    await delay(500);
-    return { success: true, data: courses };
-  },
-
-  getCourseById: async (id) => {
-    await delay(300);
-    const course = courses.find(c => c.id === id);
-    return { success: !!course, data: course };
-  },
-
-  // Tasks
-  getTasks: async (userId) => {
-    await delay(500);
-    return { success: true, data: tasks };
-  },
-
-  createTask: async (taskData) => {
-    await delay(800);
-    const newTask = { ...taskData, id: tasks.length + 1 };
-    tasks.push(newTask);
-    return { success: true, data: newTask };
-  },
-
-  // Grades
-  getGrades: async (userId) => {
-    await delay(500);
-    return { success: true, data: grades };
-  },
-
-  // Users (Admin)
-  getUsers: async (filters = {}) => {
-    await delay(500);
-    let filtered = users;
-    if (filters.role) {
-      filtered = filtered.filter(u => u.role === filters.role);
-    }
-    return { success: true, data: filtered };
-  },
-
-  createUser: async (userData) => {
-    await delay(1000);
-    const newUser = { ...userData, id: users.length + 1 };
-    users.push(newUser);
-    return { success: true, data: newUser };
-  },
-
-  // Enrollments
-  getEnrollments: async (filters = {}) => {
-    await delay(500);
-    return { success: true, data: [] };
-  },
-
-  // Payments
-  getPayments: async (userId) => {
-    await delay(500);
-    return { success: true, data: [] };
-  },
-
-  processPayment: async (paymentData) => {
-    await delay(2000);
-    return { success: true, transactionId: 'PAY-' + Date.now() };
-  },
-
-  // Notifications
-  getNotifications: async (userId) => {
-    await delay(300);
-    return { 
-      success: true, 
-      data: [
-        { id: 1, title: 'Tarea Calificada', message: 'Tu tarea ha sido calificada', unread: true },
-        { id: 2, title: 'Nueva Tarea', message: 'Se ha publicado una nueva tarea', unread: true },
-      ]
-    };
-  },
-
-  markNotificationRead: async (id) => {
-    await delay(200);
+  logout: async () => {
+    await AsyncStorage.removeItem(AUTH_TOKEN_KEY);
     return { success: true };
   },
+
+  getCourses: async (filters = {}) => (
+    request(`${endpoints.courses}${buildQueryString(filters)}`)
+  ),
+
+  getCourseById: async (id) => request(endpoints.courseById(id)),
+
+  getTasks: async (userId) => (
+    request(`${endpoints.tasks}${buildQueryString({ userId })}`)
+  ),
+
+  createTask: async (taskData) => (
+    request(endpoints.tasks, {
+      method: 'POST',
+      body: taskData,
+    })
+  ),
+
+  getGrades: async (userId) => (
+    request(`${endpoints.grades}${buildQueryString({ userId })}`)
+  ),
+
+  getUsers: async (filters = {}) => (
+    request(`${endpoints.users}${buildQueryString(filters)}`)
+  ),
+
+  createUser: async (userData) => (
+    request(endpoints.users, {
+      method: 'POST',
+      body: userData,
+    })
+  ),
+
+  getEnrollments: async (filters = {}) => (
+    request(`${endpoints.enrollments}${buildQueryString(filters)}`)
+  ),
+
+  getPayments: async (userId) => (
+    request(`${endpoints.payments}${buildQueryString({ userId })}`)
+  ),
+
+  processPayment: async (paymentData) => (
+    request(endpoints.processPayment, {
+      method: 'POST',
+      body: paymentData,
+    })
+  ),
+
+  getNotifications: async (userId) => (
+    request(`${endpoints.notifications}${buildQueryString({ userId })}`)
+  ),
+
+  markNotificationRead: async (id) => (
+    request(endpoints.markNotificationRead(id), {
+      method: 'PATCH',
+    })
+  ),
 };
 
 export default api;

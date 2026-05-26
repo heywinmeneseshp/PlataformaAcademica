@@ -1,10 +1,11 @@
 import React, { useState, useRef } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Animated, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Animated, KeyboardAvoidingView, Platform, ScrollView, ActivityIndicator } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { spacing, typography } from '../theme';
 import { useTheme } from '../theme/ThemeContext';
 import { useThemedStyles } from '../hooks/useThemedStyles';
+import { api } from '../services/api';
 
 export const Login = ({ navigation }) => {
   const { colors, institutionName, isDarkMode } = useTheme();
@@ -13,6 +14,8 @@ export const Login = ({ navigation }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [userType, setUserType] = useState('estudiante');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const styles = useThemedStyles(({ colors }) => StyleSheet.create({
     container: { flex: 1 },
@@ -69,6 +72,7 @@ export const Login = ({ navigation }) => {
       marginBottom: spacing.md,
     },
     loginButtonText: { color: '#FFFFFF', fontSize: typography.sizes.md, fontWeight: typography.weights.semibold },
+    errorText: { fontSize: typography.sizes.sm, textAlign: 'center', marginBottom: spacing.md },
     register: { alignItems: 'center' },
     registerText: { fontSize: typography.sizes.sm },
   }));
@@ -77,9 +81,27 @@ export const Login = ({ navigation }) => {
     Animated.timing(fadeAnim, { toValue: 1, duration: 600, useNativeDriver: true }).start();
   }, []);
 
-  const handleLogin = () => {
-    const route = userType === 'estudiante' ? 'StudentTabs' : userType === 'profesor' ? 'ProfesorTabs' : 'AdminTabs';
-    navigation.replace(route);
+  const handleLogin = async () => {
+    if (loading) return;
+
+    setError('');
+    setLoading(true);
+
+    try {
+      const response = await api.login(email.trim(), password, userType);
+
+      if (!response.success) {
+        setError(response.message || 'No fue posible iniciar sesion.');
+        return;
+      }
+
+      const route = userType === 'estudiante' ? 'StudentTabs' : userType === 'profesor' ? 'ProfesorTabs' : 'AdminTabs';
+      navigation.replace(route);
+    } catch (requestError) {
+      setError(requestError.message || 'No hay conexion con la API.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -140,9 +162,28 @@ export const Login = ({ navigation }) => {
             <Text style={[styles.forgotText, { color: colors.primary[600] }]}>¿Olvidaste tu contraseña?</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity accessibilityRole="button" style={[styles.loginButton, { backgroundColor: colors.button || colors.primary[600] }]} onPress={handleLogin}>
-            <Feather name="log-in" size={18} color="#FFFFFF" />
-            <Text style={styles.loginButtonText}>Iniciar Sesión</Text>
+          {!!error && (
+            <Text style={[styles.errorText, { color: colors.danger[500] }]}>{error}</Text>
+          )}
+
+          <TouchableOpacity
+            accessibilityRole="button"
+            disabled={loading}
+            style={[
+              styles.loginButton,
+              {
+                backgroundColor: colors.button || colors.primary[600],
+                opacity: loading ? 0.72 : 1,
+              },
+            ]}
+            onPress={handleLogin}
+          >
+            {loading ? (
+              <ActivityIndicator color="#FFFFFF" />
+            ) : (
+              <Feather name="log-in" size={18} color="#FFFFFF" />
+            )}
+            <Text style={styles.loginButtonText}>{loading ? 'Conectando...' : 'Iniciar Sesion'}</Text>
           </TouchableOpacity>
 
           <TouchableOpacity accessibilityRole="button" style={styles.register}>
